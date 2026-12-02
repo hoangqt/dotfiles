@@ -40,10 +40,6 @@
       "command": "erlang_ls",
       "filetypes": ["erlang"]
     },
-    "elixirLS": {
-      "command": "/opt/homebrew/Cellar/elixir-ls/0.17.9/libexec/language_server.sh",
-      "filetypes": ["elixir", "eelixir"]
-    },
     "go": {
       "command": "gopls",
       "rootPatterns": ["go.work", "go.mod", ".vim/", ".git/", ".hg/"],
@@ -74,11 +70,8 @@
   "inlayHint.display": false,
   "python.linting.pylintEnabled": true,
   "snippets.ultisnips.pythonPrompt": false,
-  "perl.navigator.enable": true,
-  "perl.navigator.serverPath": "/Users/tranh/.nvm/versions/node/v20.9.0/lib/node_modules/perlnavigator-server/out/server.js",
   "coc.source.vimtex.filetypes": [
     "tex",
     "plaintex"
-  ],
-  "java.import.gradle.java.home": "/usr/local/Cellar/openjdk@17/17.0.5/libexec/openjdk.jdk/Contents/Home"
+  ]
 }

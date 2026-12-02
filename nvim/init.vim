@@ -8,12 +8,6 @@ Plug 'luochen1990/rainbow'
 " :Cppman <search term>
 Plug 'gauteh/vim-cppman'
 
-" Copilot-like using local LLM model
-" Plug 'ggml-org/llama.vim'
-
-" Use Copilot on a slow machine
-Plug 'github/copilot.vim'
-
 " Once activated with :AnyFoldActivate, use zo, zO, zc, za to fold/unfold
 " :set foldlevel=0 to close all folds
 " :set foldlevel=99 to open all folds
@@ -24,11 +18,6 @@ Plug 'pseewald/vim-anyfold'
 Plug 'AndrewRadev/splitjoin.vim'
 
 Plug 'liuchengxu/vim-which-key'
-
-" ctags plugin
-" Outline view of the current file
-" :TagbarToggle
-Plug 'majutsushi/tagbar'
 
 " Use % to jump between matching text
 Plug 'andymass/vim-matchup'
@@ -53,10 +42,6 @@ Plug 'Ron89/thesaurus_query.vim'
 Plug 'preservim/vim-litecorrect'
 Plug 'preservim/vim-wordy'             ":Wordy weak
 
-" Required by clojure code formatter - cljstyle
-" Plug 'google/vim-maktaba'
-" Plug 'google/vim-codefmt'
-
 " Highlight whitespace
 Plug 'ntpeters/vim-better-whitespace'
 
@@ -65,19 +50,6 @@ Plug 'easymotion/vim-easymotion'
 
 " Latex preview
 Plug 'xuhdev/vim-latex-live-preview', { 'for': 'tex' }
-
-" {{{
-" Clojure plugins
-"
-" clojure REPL integration
-Plug 'Olical/conjure', {'tag': 'v3.3.0'}
-" starts clojure REPL with :Lein
-Plug 'clojure-vim/vim-jack-in'
-Plug 'tpope/vim-dispatch'
-" clojure paredit, required both below
-Plug 'guns/vim-sexp'
-Plug 'tpope/vim-sexp-mappings-for-regular-people'
-" }}}
 
 " Run any arbitrary git command
 Plug 'tpope/vim-fugitive'               " Git blame
@@ -146,9 +118,6 @@ call plug#end()
 " NerdTree showing brackets so better to disable rainbow OOTB
 let g:rainbow_active = 0 "set to 0 if you want to enable it later via :RainbowToggle
 
-" Enable outline view with tagbar plugin
-nmap <F7> :TagbarToggle<CR>
-
 " Change highlighted text with spaces to dashes and run noh
 vnoremap <Leader>h :s/ /-/g<CR>:noh<CR>
 
@@ -157,9 +126,6 @@ let g:llama_config = { 'show_info': 0 }
 
 " coc-snippets {{{
 "
-" Use <C-l> for trigger snippet expand.
-imap <C-l> <Plug>(coc-snippets-expand)
-
 " Use <C-j> for select text for visual placeholder of snippet.
 vmap <C-j> <Plug>(coc-snippets-select)
 
@@ -254,9 +220,6 @@ command Tex LLPStartPreview
 command AnyFold AnyFoldActivate
 " There's also coc.nvim :Fold
 
-" Alias Tagbar
-command Tagbar TagbarToggle
-
 " Markmap preview alias
 " :CocInstall coc-markmap
 command! Mm CocCommand markmap.watch
@@ -315,7 +278,10 @@ set dictionary=/usr/share/dict/words " use dictionary for word completion
 
 " http://www.gutenberg.org/files/3202/files/mthesaur.txt
 " Invoke thesaurus in insert mode: <ctrl-x>Ctrl-t>
-set thesaurus+="$HOME/thesaurus/mthesaur.txt"
+let s:thesaurus = expand('~/thesaurus/mthesaur.txt')
+if filereadable(s:thesaurus)
+  execute 'set thesaurus+=' . fnameescape(s:thesaurus)
+endif
 " }}}
 
 " Disable vim-markdown conceal for code blocks only
@@ -465,7 +431,10 @@ inoremap <leader>s <C-c>:w<cr>
 " }}}
 
 " ocaml switch
-set rtp^="$HOME/.opam/cs3110-2022fa/share/ocp-indent/vim"
+let s:ocp_indent_vim = glob(expand('~/.opam/*/share/ocp-indent/vim'), 0, 1)
+if !empty(s:ocp_indent_vim) && isdirectory(s:ocp_indent_vim[0])
+  execute 'set rtp^=' . fnameescape(s:ocp_indent_vim[0])
+endif
 
 " Quit without saving
 nnoremap <leader>q :qa!<cr>
@@ -524,8 +493,8 @@ let NERDTreeHighlightCursorline = 0
 " Use WhichKey plugin to display a popup for rarely used key mappings
 "
 " Map leader to launch which_key
-nnoremap <silent> <leader> :silent WhichKey ','<CR>
-vnoremap <silent> <leader> :silent <c-u> :silent WhichKeyVisual ','<CR>
+nnoremap <silent> <leader> :silent WhichKey '<Bslash>'<CR>
+vnoremap <silent> <leader> :silent <c-u> :silent WhichKeyVisual '<Bslash>'<CR>
 
 let g:which_key_map =  {}
 let g:which_key_sep = ': '
@@ -537,10 +506,9 @@ let g:which_key_use_floating_win = 1
 " Single mappings
 let g:which_key_map['h'] = [ ':MarkdownPreview' , 'markdown preview']
 let g:which_key_map['S'] = [ ':LLPStartPreview' , 'preview tex' ]
-let g:which_key_map['T'] = [ ':TagbarToggle'    , 'show outline view' ]
 let g:which_key_map['f'] = [ ':ALEFix'          , 'format file']
 
-" Configures sub-menu ie \ and s
+" Configures sub-menu ie \ and c
 " c is for cheatsheet
 let g:which_key_map.c = {
       \ 'name' : '+cheatsheet'                     ,
@@ -554,7 +522,7 @@ let g:which_key_map.c = {
       \ }
 
 " Register which key map
-call which_key#register(',', "g:which_key_map")
+call which_key#register('<Bslash>', "g:which_key_map")
 " }}}
 
 " coc.nvim {{{
